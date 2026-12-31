@@ -194,7 +194,6 @@ countries = [
   'Yemen',
   'Zambia',
   'Zimbabwe']
-from datas.countries import countries
 
 for country in countries:
     if "land" in country.lower():

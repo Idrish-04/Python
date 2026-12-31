@@ -2,20 +2,19 @@ def get_event_date(event):#this func will sort the list
     return event.date
 
 def current_users(events):#processing func
-    events.sort(key=get_event_date)
     machines={}
-    for event in events:
+    for event in sorted(events, key=get_event_date):
         if event.machine not in machines:
             machines[event.machine]=set()
         if event.type=="login":
             machines[event.machine].add(event.user)
         elif event.type=="logout":
-            machines[event.machine].remove(event.user)
+            machines[event.machine].discard(event.user)
     return machines
 def generate_report(machines):
     for machine,users in machines.items():
         if len(users)>0:
-            user_list=",".join(users)
+            user_list=",".join(sorted(users))
             print("{}: {}".format(machine,user_list))
 class Event:
   def __init__(self, event_date, event_type, machine_name, user):
@@ -32,7 +31,7 @@ events = [
   Event('2020-01-23 11:24:35', 'login', 'mailserver.local', 'chris'),
 ]
 
-users = current_users(events)
-print(users)
-
-generate_report(users)
+if __name__ == "__main__":
+    users = current_users(events)
+    print(users)
+    generate_report(users)
