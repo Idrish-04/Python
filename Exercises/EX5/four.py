@@ -9,7 +9,7 @@ print("Max age: ", max_age)
 ages.sort()
 n=len(ages)
 if n%2==0:
-    median=(ages[n//2 - 1] + ages[n//2]/2)
+    median=(ages[n//2 - 1] + ages[n//2])/2
 else:
     median=ages[n//2]
 print("Median ages ",median)

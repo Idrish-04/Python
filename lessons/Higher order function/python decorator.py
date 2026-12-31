@@ -60,5 +60,4 @@ def decorator_with_parameters(function):
 @decorator_with_parameters
 def display_info(name, country, age):
     print("I am "+name+" from "+country+" and I am "+age+" years old.")
-x=display_info("Fatema", "India", "20")
-print(x)  # Output: I am Fatema from India and I am 20 years old. I live in India and my name is Fatema and I am 20 years old.
+display_info("Fatema", "India", "20")

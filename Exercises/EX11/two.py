@@ -1,7 +1,7 @@
 def slope(x2, x1, y2, y1):
     if x2 - x1 == 0:
         return "slope is undefined"
-    return abs((y2 - y1) / (x2 - x1))
+    return (y2 - y1) / (x2 - x1)
 
 
 print(slope(21, 34, 112, 5))
@@ -9,6 +9,10 @@ print(slope(21, 34, 112, 5))
 
 # quadratic
 def eq(a, b, c):
+    if a == 0:
+        if b != 0:
+            return (-c / b,)
+        return "infinitely many solutions" if c == 0 else "no solution"
     d = b**2 - 4 * a * c
 
     if d > 0:

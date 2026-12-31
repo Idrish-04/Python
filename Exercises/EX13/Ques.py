@@ -15,7 +15,7 @@ print(negative_and_zero)
 (8, 1, 8, 64, 512, 4096, 32768),
 (9, 1, 9, 81, 729, 6561, 59049),
 (10, 1, 10, 100, 1000, 10000, 100000)]
-result=[(i,1,i**i,i**3,i**4,i**5,i**6) for i in range(11) if i!=0]
+result=[(i, 1, i, i**2, i**3, i**4, i**5) for i in range(11)]
 print(result)
 #Flatten the following list to a new list:
 countries = [[('Finland', 'Helsinki')], [('Sweden', 'Stockholm')], [('Norway', 'Oslo')]]
